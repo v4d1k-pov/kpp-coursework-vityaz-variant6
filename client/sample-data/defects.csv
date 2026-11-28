@@ -1,0 +1,3 @@
+location_id;defect_type;traffic;capacity;severity_score;accident_score
+1;Тріщина;9000;12000;50;65
+2;Знос розмітки;3000;15000;25;30
