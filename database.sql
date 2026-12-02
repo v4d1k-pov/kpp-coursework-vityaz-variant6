@@ -1,5 +1,4 @@
 -- Варіант №6: Інформаційна система реєстрації та усунення дефектів дорожньої інфраструктури
--- Структура БД відповідає рисунку 2.2 та таблиці 2.2 пояснювальної записки.
 DROP DATABASE IF EXISTS road_defects;
 CREATE DATABASE road_defects CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE road_defects;
