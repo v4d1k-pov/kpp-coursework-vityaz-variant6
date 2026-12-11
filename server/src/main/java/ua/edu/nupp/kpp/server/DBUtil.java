@@ -14,6 +14,11 @@ public final class DBUtil {
     }
 
     public static Connection getConnection() throws SQLException {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("Драйвер MySQL (mysql-connector-j) не знайдено", e);
+        }
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 }

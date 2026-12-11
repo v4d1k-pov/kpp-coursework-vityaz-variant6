@@ -1,6 +1,7 @@
 package ua.edu.nupp.kpp.server;
 
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -34,7 +35,11 @@ public class CrewService {
     }
 
     public void delete(long id) throws SQLException {
-        dao.delete(id);
+        try {
+            dao.delete(id);
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new IllegalArgumentException("Неможливо видалити бригаду: для неї існують наряди на роботи");
+        }
         LOG.info("Видалено бригаду");
     }
 
